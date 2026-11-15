@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Xcode - user-specific files
+xcuserdata/
+*.xcuserstate
+
+# Build artifacts
+DerivedData/
+.build/
+
+# Spotify private listening history
+SpotifyStats/Resources/SpotifyHistory/*.json
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+

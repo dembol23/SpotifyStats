@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		802FC84C30AA346100B35F79 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 802FC84B30AA345A00B35F79 /* .gitignore */; };
+		8073B7CA30B85CA300FF085B /* SpotifyLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 8073B7C930B85CA300FF085B /* SpotifyLogin */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -15,10 +16,28 @@
 		802FC84B30AA345A00B35F79 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8073B7C030B859E000FF085B /* Exceptions for "SpotifyStats" folder in "SpotifyStats" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 000000000000000100000000 /* SpotifyStats */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		000000000000000000000010 /* SpotifyStats */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8073B7C030B859E000FF085B /* Exceptions for "SpotifyStats" folder in "SpotifyStats" target */,
+			);
 			path = SpotifyStats;
+			sourceTree = "<group>";
+		};
+		8073B7CB30B85DA000FF085B /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -27,6 +46,7 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				8073B7CA30B85CA300FF085B /* SpotifyLogin in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -36,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				802FC84B30AA345A00B35F79 /* .gitignore */,
+				8073B7CB30B85DA000FF085B /* Config */,
 				000000000000000000000010 /* SpotifyStats */,
 				000000000000000000000020 /* Products */,
 			);
@@ -64,8 +85,12 @@
 			);
 			fileSystemSynchronizedGroups = (
 				000000000000000000000010 /* SpotifyStats */,
+				8073B7CB30B85DA000FF085B /* Config */,
 			);
 			name = SpotifyStats;
+			packageProductDependencies = (
+				8073B7C930B85CA300FF085B /* SpotifyLogin */,
+			);
 			productName = MyApp;
 			productReference = 000000000000000000000120 /* SpotifyStats.app */;
 			productType = "com.apple.product-type.application";
@@ -94,6 +119,9 @@
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8073B7C830B85CA300FF085B /* XCRemoteSwiftPackageReference "ios-auth" */,
+			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
 			projectDirPath = "";
@@ -124,6 +152,8 @@
 /* Begin XCBuildConfiguration section */
 		000000000000000011000000 /* Debug configuration for PBXProject "SpotifyStats" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8073B7CB30B85DA000FF085B /* Config */;
+			baseConfigurationReferenceRelativePath = Config.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -194,6 +224,8 @@
 		};
 		000000000000000012000000 /* Release configuration for PBXProject "SpotifyStats" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8073B7CB30B85DA000FF085B /* Config */;
+			baseConfigurationReferenceRelativePath = Config.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -264,6 +296,8 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpotifyStats/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -302,6 +336,8 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpotifyStats/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -350,6 +386,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8073B7C830B85CA300FF085B /* XCRemoteSwiftPackageReference "ios-auth" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/spotify/ios-auth.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8073B7C930B85CA300FF085B /* SpotifyLogin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8073B7C830B85CA300FF085B /* XCRemoteSwiftPackageReference "ios-auth" */;
+			productName = SpotifyLogin;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 000000000000000000000000 /* Project object */;
 }

@@ -5,9 +5,18 @@ import Playgrounds
 
 @main
 struct SpotifyStatsApp: App {
+    @State private var spotifyAuth = SpotifyAuthService()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(spotifyAuth)
+                .task {
+                    spotifyAuth.restoreSession()
+                }
+                .onOpenURL { url in
+                    spotifyAuth.handleCallback(url)
+                }
         }
         .modelContainer(for: [
             ListeningEvent.self,

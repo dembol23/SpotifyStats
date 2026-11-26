@@ -47,6 +47,15 @@ struct ContentView: View {
             .task {
                 refresh()
             }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        SpotifyDebugView()
+                    } label: {
+                        Image(systemName: "network")
+                    }
+                }
+            }
         }
     }
 

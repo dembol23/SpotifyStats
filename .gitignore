@@ -17,3 +17,5 @@ SpotifyStats/Resources/SpotifyHistory/*.json
 .env.*
 !.env.example
 
+# Local configuration
+Config/Secrets.xcconfig

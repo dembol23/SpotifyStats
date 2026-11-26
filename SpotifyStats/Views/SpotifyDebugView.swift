@@ -6,7 +6,10 @@ struct SpotifyDebugView: View {
     private var auth
 
     @State private var refreshResult: String?
-
+    @State private var user: SpotifyUserResponse?
+    @State private var isLoadingUser = false
+    @State private var apiError: String?
+    
     var body: some View {
 
         Form {
@@ -37,7 +40,7 @@ struct SpotifyDebugView: View {
                         auth.logout()
                         refreshResult = nil
                     }
-                    .disabled(auth.isRefreshing)
+                    .disabled(auth.isRefreshing || isLoadingUser)
 
                 } else {
 
@@ -76,6 +79,61 @@ struct SpotifyDebugView: View {
             .disabled(
                 !auth.isAuthenticated || auth.isRefreshing
             )
+            
+            Section("Web API") {
+
+                Button("Get current user") {
+                    Task {
+                        await loadUser()
+                    }
+                }
+                .disabled(
+                    !auth.isAuthenticated || isLoadingUser
+                )
+
+                if isLoadingUser {
+                    ProgressView("Loading profile...")
+                }
+
+                if let user {
+
+                    if let imageURL = user.images?.first?.url {
+
+                        AsyncImage(url: imageURL) { image in
+                            image
+                                .resizable()
+                                .scaledToFill()
+                        } placeholder: {
+                            Image(systemName: "person.crop.circle")
+                                .resizable()
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(width: 64, height: 64)
+                        .clipShape(Circle())
+                    }
+
+                    LabeledContent(
+                        "Name",
+                        value: user.displayName ?? "Unknown"
+                    )
+
+                    LabeledContent(
+                        "User ID",
+                        value: user.id
+                    )
+
+                    LabeledContent(
+                        "Account ID",
+                        value: user.accountId
+                    )
+                }
+
+                if let apiError {
+                    Text(apiError)
+                        .foregroundStyle(.red)
+                        .font(.footnote)
+                }
+            }
 
             Section("Debug") {
 
@@ -102,7 +160,7 @@ struct SpotifyDebugView: View {
 
                     LabeledContent(
                         "Token status",
-                        value: auth.isSessionExpired
+                        value: auth.isAccessTokenExpired
                             ? "Expired"
                             : "Valid"
                     )
@@ -132,6 +190,12 @@ struct SpotifyDebugView: View {
             }
         }
         .navigationTitle("Spotify API")
+        .onChange(of: auth.isAuthenticated) { _, connected in
+            if !connected {
+                user = nil
+                apiError = nil
+            }
+        }
     }
 
     private func requestToken(forceRefresh: Bool) {
@@ -152,6 +216,30 @@ struct SpotifyDebugView: View {
 
                 refreshResult = error.localizedDescription
             }
+        }
+    }
+    
+    private func loadUser() async {
+
+        guard !isLoadingUser else {
+            return
+        }
+
+        isLoadingUser = true
+        apiError = nil
+        user = nil
+
+        defer {
+            isLoadingUser = false
+        }
+
+        do {
+            let api = SpotifyAPIClient(auth: auth)
+
+            user = try await api.getCurrentUser()
+
+        } catch {
+            apiError = error.localizedDescription
         }
     }
 }

@@ -40,6 +40,43 @@ final class SpotifyAPIClient {
         return try await get("albums/\(id)")
     }
     
+    // MARK: - Recently Played
+
+    func getRecentlyPlayed(
+        limit: Int = 50,
+        cursor: SpotifyRecentlyPlayedCursor? = nil
+    ) async throws -> SpotifyRecentlyPlayedResponse {
+        let validLimit = min(max(limit, 1), 50)
+        var queryItems = [
+            URLQueryItem(
+                name: "limit",
+                value: String(validLimit)
+            )
+        ]
+        if let cursor {
+            switch cursor {
+            case .after(let timestamp):
+                queryItems.append(
+                    URLQueryItem(
+                        name: "after",
+                        value: String(timestamp)
+                    )
+                )
+            case .before(let timestamp):
+                queryItems.append(
+                    URLQueryItem(
+                        name: "before",
+                        value: String(timestamp)
+                    )
+                )
+            }
+        }
+        return try await get(
+            "me/player/recently-played",
+            queryItems: queryItems
+        )
+    }
+    
     // MARK: - Generic GET
 
     private func get<T: Decodable>(

@@ -4,6 +4,12 @@ struct SpotifyDebugView: View {
 
     @Environment(SpotifyAuthService.self)
     private var auth
+    
+    // MARK: - Recently played
+
+    @State private var recentlyPlayed: SpotifyRecentlyPlayedResponse?
+    @State private var isLoadingRecentlyPlayed = false
+    @State private var recentlyPlayedError: String?
 
     // MARK: - Token management
 
@@ -51,7 +57,7 @@ struct SpotifyDebugView: View {
             if let album = selectedAlbum {
                 albumSection(album)
             }
-
+            recentlyPlayedSection
             debugSection
         }
         .navigationTitle("Spotify API")
@@ -92,7 +98,8 @@ struct SpotifyDebugView: View {
                 .disabled(
                     auth.isRefreshing ||
                     isLoadingUser ||
-                    isLoadingMetadata
+                    isLoadingMetadata ||
+                    isLoadingRecentlyPlayed
                 )
 
             } else {
@@ -105,7 +112,8 @@ struct SpotifyDebugView: View {
                     auth.isAuthenticating ||
                     auth.isRefreshing ||
                     isLoadingUser ||
-                    isLoadingMetadata
+                    isLoadingMetadata ||
+                    isLoadingRecentlyPlayed
                 )
             }
 
@@ -144,7 +152,8 @@ struct SpotifyDebugView: View {
             !auth.isAuthenticated ||
             auth.isRefreshing ||
             isLoadingUser ||
-            isLoadingMetadata
+            isLoadingMetadata ||
+            isLoadingRecentlyPlayed
         )
     }
 
@@ -212,7 +221,8 @@ struct SpotifyDebugView: View {
             !auth.isAuthenticated ||
             auth.isRefreshing ||
             isLoadingUser ||
-            isLoadingMetadata
+            isLoadingMetadata ||
+            isLoadingRecentlyPlayed
         )
     }
 
@@ -298,7 +308,8 @@ struct SpotifyDebugView: View {
             !auth.isAuthenticated ||
             auth.isRefreshing ||
             isLoadingUser ||
-            isLoadingMetadata
+            isLoadingMetadata ||
+            isLoadingRecentlyPlayed
         )
     }
 
@@ -448,6 +459,146 @@ struct SpotifyDebugView: View {
             if let url = album.externalUrls?.spotify {
                 Link("Open in Spotify", destination: url)
             }
+        }
+    }
+    
+    // MARK: - Recently played
+
+    private var recentlyPlayedSection: some View {
+
+        Section("Recently played") {
+
+            Button("Get recently played") {
+                Task {
+                    await loadRecentlyPlayed()
+                }
+            }
+
+            if isLoadingRecentlyPlayed {
+                ProgressView("Loading history...")
+            }
+
+            if let recentlyPlayed {
+
+                LabeledContent(
+                    "Returned items",
+                    value: "\(recentlyPlayed.items.count)"
+                )
+
+                LabeledContent(
+                    "Next page",
+                    value: recentlyPlayed.next != nil
+                        ? "Available"
+                        : "Unavailable"
+                )
+
+                if recentlyPlayed.items.isEmpty {
+                    Text("No recent plays.")
+                        .foregroundStyle(.secondary)
+                }
+
+                ForEach(
+                    Array(recentlyPlayed.items.enumerated()),
+                    id: \.offset
+                ) { entry in
+
+                    recentlyPlayedRow(entry.element)
+                }
+            }
+
+            if let recentlyPlayedError {
+
+                Text(recentlyPlayedError)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
+        }
+        .disabled(
+            !auth.isAuthenticated ||
+            auth.isRefreshing ||
+            isLoadingUser ||
+            isLoadingMetadata ||
+            isLoadingRecentlyPlayed
+        )
+    }
+    
+    private func recentlyPlayedRow(
+        _ item: SpotifyRecentlyPlayedResponse.Item
+    ) -> some View {
+
+        VStack(alignment: .leading, spacing: 5) {
+
+            Text(item.track?.name ?? "Unknown track")
+                .font(.headline)
+
+            if let artists = item.track?.artists {
+
+                Text(
+                    artists
+                        .map(\.name)
+                        .joined(separator: ", ")
+                )
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+
+            if let date = item.playedAtDate {
+
+                Text(
+                    date,
+                    format: .dateTime
+                        .day()
+                        .month()
+                        .year()
+                        .hour()
+                        .minute()
+                        .second()
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            } else {
+
+                Text(item.playedAt)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            if let url = item.track?.externalUrls?.spotify {
+                Link("Open in Spotify", destination: url)
+                    .font(.caption)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+    
+    // MARK: - Recently played requests
+
+    private func loadRecentlyPlayed() async {
+
+        guard !isLoadingRecentlyPlayed,
+              auth.isAuthenticated else {
+            return
+        }
+
+        isLoadingRecentlyPlayed = true
+        recentlyPlayedError = nil
+
+        defer {
+            isLoadingRecentlyPlayed = false
+        }
+
+        do {
+
+            let api = SpotifyAPIClient(auth: auth)
+
+            recentlyPlayed = try await api.getRecentlyPlayed(
+                limit: 50
+            )
+
+        } catch {
+
+            recentlyPlayedError = error.localizedDescription
         }
     }
 
@@ -611,6 +762,8 @@ struct SpotifyDebugView: View {
         selectedArtist = nil
         selectedAlbum = nil
         metadataError = nil
+        recentlyPlayed = nil
+        recentlyPlayedError = nil
     }
 
     private func formattedDuration(

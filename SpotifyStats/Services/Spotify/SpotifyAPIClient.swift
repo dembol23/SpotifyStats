@@ -19,6 +19,27 @@ final class SpotifyAPIClient {
         try await get("me")
     }
 
+    // MARK: - Tracks
+
+    func getTrack(id: String) async throws -> SpotifyTrackResponse {
+        try validateID(id)
+        return try await get("tracks/\(id)")
+    }
+
+    // MARK: - Artists
+
+    func getArtist(id: String) async throws -> SpotifyArtistResponse {
+        try validateID(id)
+        return try await get("artists/\(id)")
+    }
+
+    // MARK: - Albums
+
+    func getAlbum(id: String) async throws -> SpotifyAlbumResponse {
+        try validateID(id)
+        return try await get("albums/\(id)")
+    }
+    
     // MARK: - Generic GET
 
     private func get<T: Decodable>(
@@ -106,6 +127,15 @@ final class SpotifyAPIClient {
                 statusCode: response.statusCode,
                 message: errorResponse?.error.message
             )
+        }
+    }
+    
+    private func validateID(_ id: String) throws {
+        guard id.range(
+            of: "^[A-Za-z0-9]{22}$",
+            options: .regularExpression
+        ) != nil else {
+            throw SpotifyAPIError.invalidSpotifyID
         }
     }
 }

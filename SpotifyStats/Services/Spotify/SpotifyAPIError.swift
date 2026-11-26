@@ -1,12 +1,15 @@
 import Foundation
 
 enum SpotifyAPIError: LocalizedError {
+    case invalidSpotifyID
     case invalidResponse
     case httpError(statusCode: Int, message: String?)
     case rateLimited(retryAfter: Int?)
     case quotaExceeded
     var errorDescription: String? {
         switch self {
+        case .invalidSpotifyID:
+            return "Invalid Spotify ID."
         case .invalidResponse:
             return "Invalid HTTP response."
         case .httpError(let statusCode, let message):

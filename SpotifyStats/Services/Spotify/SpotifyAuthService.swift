@@ -104,7 +104,7 @@ final class SpotifyAuthService {
         guard let flow = authorizationFlow else { return }
 
         do {
-            let handled: () = try flow.resumeExternalUserAgentFlow(url)
+            let _: () = try flow.resumeExternalUserAgentFlow(url)
         } catch {
             flow.cancel()
             authorizationFlow = nil

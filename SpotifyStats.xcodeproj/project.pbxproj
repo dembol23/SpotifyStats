@@ -8,7 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		802FC84C30AA346100B35F79 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 802FC84B30AA345A00B35F79 /* .gitignore */; };
-		8073B7CA30B85CA300FF085B /* SpotifyLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 8073B7C930B85CA300FF085B /* SpotifyLogin */; };
+		8073B7DE30B881C000FF085B /* AppAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 8073B7DD30B881C000FF085B /* AppAuth */; };
+		8073B7E030B881C000FF085B /* AppAuthCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8073B7DF30B881C000FF085B /* AppAuthCore */; };
+		8073B7E230B881C000FF085B /* AppAuthTV in Frameworks */ = {isa = PBXBuildFile; productRef = 8073B7E130B881C000FF085B /* AppAuthTV */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,7 +48,9 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				8073B7CA30B85CA300FF085B /* SpotifyLogin in Frameworks */,
+				8073B7DE30B881C000FF085B /* AppAuth in Frameworks */,
+				8073B7E230B881C000FF085B /* AppAuthTV in Frameworks */,
+				8073B7E030B881C000FF085B /* AppAuthCore in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -89,7 +93,9 @@
 			);
 			name = SpotifyStats;
 			packageProductDependencies = (
-				8073B7C930B85CA300FF085B /* SpotifyLogin */,
+				8073B7DD30B881C000FF085B /* AppAuth */,
+				8073B7DF30B881C000FF085B /* AppAuthCore */,
+				8073B7E130B881C000FF085B /* AppAuthTV */,
 			);
 			productName = MyApp;
 			productReference = 000000000000000000000120 /* SpotifyStats.app */;
@@ -120,7 +126,7 @@
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				8073B7C830B85CA300FF085B /* XCRemoteSwiftPackageReference "ios-auth" */,
+				8073B7DC30B881C000FF085B /* XCRemoteSwiftPackageReference "AppAuth-iOS" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -388,21 +394,31 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		8073B7C830B85CA300FF085B /* XCRemoteSwiftPackageReference "ios-auth" */ = {
+		8073B7DC30B881C000FF085B /* XCRemoteSwiftPackageReference "AppAuth-iOS" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/spotify/ios-auth.git";
+			repositoryURL = "https://github.com/openid/AppAuth-iOS.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.1.2;
+				minimumVersion = 3.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		8073B7C930B85CA300FF085B /* SpotifyLogin */ = {
+		8073B7DD30B881C000FF085B /* AppAuth */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8073B7C830B85CA300FF085B /* XCRemoteSwiftPackageReference "ios-auth" */;
-			productName = SpotifyLogin;
+			package = 8073B7DC30B881C000FF085B /* XCRemoteSwiftPackageReference "AppAuth-iOS" */;
+			productName = AppAuth;
+		};
+		8073B7DF30B881C000FF085B /* AppAuthCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8073B7DC30B881C000FF085B /* XCRemoteSwiftPackageReference "AppAuth-iOS" */;
+			productName = AppAuthCore;
+		};
+		8073B7E130B881C000FF085B /* AppAuthTV */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8073B7DC30B881C000FF085B /* XCRemoteSwiftPackageReference "AppAuth-iOS" */;
+			productName = AppAuthTV;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

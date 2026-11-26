@@ -5,6 +5,8 @@ struct SpotifyDebugView: View {
     @Environment(SpotifyAuthService.self)
     private var auth
 
+    @State private var refreshResult: String?
+
     var body: some View {
 
         Form {
@@ -33,12 +35,15 @@ struct SpotifyDebugView: View {
                         role: .destructive
                     ) {
                         auth.logout()
+                        refreshResult = nil
                     }
+                    .disabled(auth.isRefreshing)
 
                 } else {
 
                     Button("Connect Spotify") {
                         auth.login()
+                        refreshResult = nil
                     }
                     .disabled(auth.isAuthenticating)
                 }
@@ -48,7 +53,36 @@ struct SpotifyDebugView: View {
                 }
             }
 
+            Section("Token management") {
+
+                Button("Get valid access token") {
+                    requestToken(forceRefresh: false)
+                }
+
+                Button("Force token refresh") {
+                    requestToken(forceRefresh: true)
+                }
+
+                if auth.isRefreshing {
+                    ProgressView("Requesting token...")
+                }
+
+                if let refreshResult {
+                    Text(refreshResult)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .disabled(
+                !auth.isAuthenticated || auth.isRefreshing
+            )
+
             Section("Debug") {
+
+                LabeledContent(
+                    "OAuth library",
+                    value: "AppAuth"
+                )
 
                 LabeledContent(
                     "Client ID",
@@ -98,6 +132,27 @@ struct SpotifyDebugView: View {
             }
         }
         .navigationTitle("Spotify API")
+    }
+
+    private func requestToken(forceRefresh: Bool) {
+
+        Task {
+
+            do {
+
+                _ = try await auth.validAccessToken(
+                    forceRefresh: forceRefresh
+                )
+
+                refreshResult = forceRefresh
+                    ? "Token refresh successful."
+                    : "Valid access token available."
+
+            } catch {
+
+                refreshResult = error.localizedDescription
+            }
+        }
     }
 }
 

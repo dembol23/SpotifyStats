@@ -1,11 +1,11 @@
 import Foundation
 import Security
-import SpotifyLogin
+import AppAuth
 
 enum SpotifySessionStore {
 
     private static let service = "com.dembol23.listeningstats.spotify"
-    private static let account = "session"
+    private static let account = "appauth-session"
 
     private static var query: [String: Any] {
         [
@@ -20,7 +20,7 @@ enum SpotifySessionStore {
 
     // MARK: - Save
 
-    static func save(_ session: Session) throws {
+    static func save(_ session: OIDAuthState) throws {
 
         let data = try NSKeyedArchiver.archivedData(
             withRootObject: session,
@@ -56,7 +56,7 @@ enum SpotifySessionStore {
 
     // MARK: - Load
 
-    static func load() throws -> Session? {
+    static func load() throws -> OIDAuthState? {
 
         var searchQuery = query
 
@@ -81,7 +81,7 @@ enum SpotifySessionStore {
         guard let data = result as? Data,
               let session = try NSKeyedUnarchiver
                 .unarchivedObject(
-                    ofClass: Session.self,
+                    ofClass: OIDAuthState.self,
                     from: data
                 ) else {
             throw CocoaError(.fileReadCorruptFile)
